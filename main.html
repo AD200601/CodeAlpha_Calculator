@@ -1,0 +1,252 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Calculator</title> 
+        <link rel="icon" type="image/png" sizes="64x64" href="image/favicon.png"> 
+    </head> 
+    <style> 
+    *{ 
+        margin:0; 
+        padding:0; 
+        box-sizing: border-box; 
+        font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; 
+    } 
+    
+    body { 
+        height: 100vh; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        background:#acc1ce; 
+        overflow: hidden;
+    } 
+
+    body::before, body::after {
+        content: '';
+        position: fixed;
+        border-radius: 50%;
+        animation: float 4s ease-in-out infinite;
+        z-index: 0;
+    }
+    
+    body::before {
+        width: 300px;
+        height: 300px;
+        background: rgba(99, 102, 241, 0.3);
+        top: -100px;
+        left: -100px;
+    }
+    
+    body::after {
+        width: 400px;
+        height: 400px;
+        background: rgba(169, 85, 247, 0.317);
+        bottom: -150px;
+        right: -100px;
+        animation-delay: 2s;
+    }
+
+    @keyframes float {
+        0%   { transform: translateY(0px) scale(1); }
+        50%  { transform: translateY(30px) scale(1.09); }
+        100% { transform: translateY(0px) scale(1); }
+    }
+
+    .container { 
+        width: 350px; 
+        height: 450px; 
+        background: rgba(255, 255, 255, 0.142);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 20px; 
+        border-radius: 37px; 
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1; 
+    } 
+    
+    .calculator { 
+        display: grid; 
+        grid-template-columns: repeat(4, 1fr); 
+        padding: 10px; 
+        gap: 15px;
+        border-radius: 30px; 
+    } 
+    
+    .calculator input { 
+        grid-column: span 4; 
+        height: 50px; 
+        font-size: 24px; 
+        text-align: right; 
+        padding: 0 20px; 
+        border-radius: 20px; 
+        border: 1px solid rgba(255, 255, 255, 0.461);
+        background: rgba(255, 255, 255, 0.381);
+        color: rgba(0, 0, 0, 0.863);
+        transition: all 0.2s ease; 
+    } 
+    
+    .calculator input:hover { 
+        background: rgba(255, 255, 255, 0.737);
+        transform: scale(1.05); 
+    } 
+
+    .preview {
+        grid-column: span 4;
+        color: rgba(0, 0, 0, 0.527);
+        text-align: right; 
+        padding: 0 10px; 
+        font-size: 15px;
+    }
+
+    .calculator button {
+        height: 50px; 
+        font-size: 17px; 
+        border-radius: 20px; 
+        border: 1px solid rgba(255, 255, 255, 0.461);
+        background: rgba(255, 255, 255, 0.381);
+        color: rgba(0, 0, 0, 0.863);
+        cursor: pointer; 
+        transition: all 0.2s ease; 
+    } 
+    
+    .calculator button:hover { 
+        background: rgba(255, 255, 255, 0.737);
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); 
+        transform: scale(1.05);  
+    } 
+    
+    .calculator button.equal { 
+        display: grid; 
+        grid-column: span 2; 
+        align-items: center; 
+        justify-content: center; 
+    } 
+
+    @media (max-width: 400px) {
+
+        .container {
+            width: 90%;
+            height: auto;
+            padding: 15px;
+            border-radius: 25px;
+        }
+
+        .calculator {
+            gap: 10px;      
+            padding: 8px;
+        }
+
+        .calculator input {
+            height: 45px;
+            font-size: 20px;
+        }
+
+        .calculator button {
+            height: 42px;
+            font-size: 15px;
+        }
+    }
+
+    @media (max-width: 280px) {
+       
+        .calculator button {
+            height: 36px;
+            font-size: 13px;
+        }
+
+        .calculator input {
+            font-size: 17px;
+        }
+    }
+
+    </style> 
+    
+    <body> 
+        <div class="container"> 
+            <div class="calculator"> 
+                <input type="text" placeholder="0" id="outputscreen"> 
+                <div class="preview"></div>
+                
+                <button onclick="clearScreen()">AC</button> 
+                <button onclick="deleteLast()">DEL</button> 
+                <button onclick="display('%')">%</button> 
+                <button onclick="display('/')">/</button> 
+
+                <button onclick="display('7')">7</button> 
+                <button onclick="display('8')">8</button> 
+                <button onclick="display('9')">9</button> 
+                <button onclick="display('x')">x</button> 
+                
+                <button onclick="display('4')">4</button> 
+                <button onclick="display('5')">5</button> 
+                <button onclick="display('6')">6</button> 
+                <button onclick="display('-')">-</button> 
+                
+                <button onclick="display('1')">1</button> 
+                <button onclick="display('2')">2</button> 
+                <button onclick="display('3')">3</button> 
+                <button onclick="display('+')">+</button> 
+                
+                <button onclick="display('.')">.</button> 
+                <button onclick="display('0')">0</button> 
+                <button onclick="calculate()" class="equal">=</button> 
+            
+            </div> 
+        </div> 
+    </body> 
+    
+    <script> 
+    
+    const outputScreen = document.getElementById('outputscreen'); 
+    function display(num) {
+        const ops = ['+', '-', 'x', '/', '%'];
+        const last = outputScreen.value.slice(-1);
+        if (ops.includes(num) && ops.includes(last)) return;
+        outputScreen.value += num;
+        livePreview();
+    }
+    
+    function calculate() { 
+        try {
+            let expr = outputScreen.value.replace(/x/g, '*');  
+            outputScreen.value = eval(expr);      
+        } catch (error) { 
+            alert("Invalid Expression");
+        }
+    } 
+    
+    function clearScreen() { 
+        outputScreen.value = ""; 
+        livePreview();
+    } 
+    
+    function deleteLast() { 
+        outputScreen.value = outputScreen.value.slice(0, -1); 
+        livePreview();
+    } 
+
+    function livePreview() {
+        try {
+            let expr = outputScreen.value.replace(/x/g, '*');
+            let result = eval(expr);
+            document.querySelector('.preview').textContent = result;
+        } catch {
+            document.querySelector('.preview').textContent = '';
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key >= '0' && e.key <= '9') display(e.key);
+        else if (['+', '-', '/', '.'].includes(e.key)) display(e.key);
+        else if (e.key === '*') display('x');
+        else if (e.key === 'Enter') calculate();
+        else if (e.key === 'Backspace') deleteLast();
+        else if (e.key === 'Escape') clearScreen();
+    });
+    
+    </script> 
+    </html>
